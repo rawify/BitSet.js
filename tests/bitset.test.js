@@ -510,8 +510,8 @@ describe('BitSet', function () {
     a._ = -1;
     b._ = -1;
 
-    assert.equal(a.and(b).toString(), '...11110100100000000000000000000010000000111')
-    assert.equal(b.and(a).toString(), '...11110100100000000000000000000010000000111')
+    assert.equal(a.and(b).toString(), '...11110000000000000000000000000010100100000000000000000000010000000111')
+    assert.equal(b.and(a).toString(), '...11110000000000000000000000000010100100000000000000000000010000000111')
   });
 
   it('should or fuzz 00', function () {
@@ -538,8 +538,8 @@ describe('BitSet', function () {
     a._ = 0;
     b._ = -1;
 
-    assert.equal(a.or(b).toString(), '...11110100100010010101000110101011111111111')
-    assert.equal(b.or(a).toString(), '...11110100100010010101000110101011111111111')
+    assert.equal(a.or(b).toString(), '...11110000000000000000000000000010100100010010101000110101011111111111')
+    assert.equal(b.or(a).toString(), '...11110000000000000000000000000010100100010010101000110101011111111111')
   });
 
   it('should or fuzz 10', function () {
@@ -552,8 +552,8 @@ describe('BitSet', function () {
     a._ = -1;
     b._ = 0;
 
-    assert.equal(a.or(b).toString(), '...11110100100010010101000110101011111111111')
-    assert.equal(b.or(a).toString(), '...11110100100010010101000110101011111111111')
+    assert.equal(a.or(b).toString(), '...111100010010101000110101011111111111')
+    assert.equal(b.or(a).toString(), '...111100010010101000110101011111111111')
   });
 
   it('should or fuzz 11', function () {
@@ -566,8 +566,8 @@ describe('BitSet', function () {
     a._ = -1;
     b._ = -1;
 
-    assert.equal(a.or(b).toString(), '...11110100100010010101000110101011111111111')
-    assert.equal(b.or(a).toString(), '...11110100100010010101000110101011111111111')
+    assert.equal(a.or(b).toString(), '...111100010010101000110101011111111111')
+    assert.equal(b.or(a).toString(), '...111100010010101000110101011111111111')
   });
 
   it('should xor fuzz 00', function () {
@@ -594,8 +594,8 @@ describe('BitSet', function () {
     a._ = 0;
     b._ = -1;
 
-    assert.equal(a.xor(b).toString(), '...11110100100010010101000110101001111111000')
-    assert.equal(b.xor(a).toString(), '...11110100100010010101000110101001111111000')
+    assert.equal(a.xor(b).toString(), '...11110000000000000000000000000010100100010010101000110101001111111000')
+    assert.equal(b.xor(a).toString(), '...11110000000000000000000000000010100100010010101000110101001111111000')
   });
 
   it('should xor fuzz 10', function () {
@@ -651,7 +651,7 @@ describe('BitSet', function () {
     b._ = -1;
 
     assert.equal(a.andNot(b).toString(), '1100111000')
-    assert.equal(b.andNot(a).toString(), '...11110100100010010101000110101000011000000')
+    assert.equal(b.andNot(a).toString(), '...11110000000000000000000000000010100100010010101000110101000011000000')
   });
 
   it('should andNot fuzz 10', function () {

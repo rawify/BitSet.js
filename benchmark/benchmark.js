@@ -65,5 +65,13 @@ compare('or', LOOPS, () => bitsetA.or(bitsetB).cardinality(), () => fastA.clone(
 compare('xor', LOOPS, () => bitsetA.xor(bitsetB).cardinality(), () => fastA.new_change(fastB).size());
 compare('andNot', LOOPS, () => bitsetA.andNot(bitsetB).cardinality(), () => fastA.new_difference(fastB).size());
 
+// Allocation-free variants: in-place operations and counts without a result set.
+const scratchBitSet = bitsetA.clone();
+const scratchFast = fastA.clone();
+compare('andWith', LOOPS, () => scratchBitSet.andWith(bitsetB).data.length, () => scratchFast.intersection(fastB).words.length);
+compare('orWith', LOOPS, () => scratchBitSet.orWith(bitsetB).data.length, () => scratchFast.union(fastB).words.length);
+compare('andCardinality', LOOPS, () => bitsetA.andCardinality(bitsetB), () => fastA.intersection_size(fastB));
+compare('orCardinality', LOOPS, () => bitsetA.orCardinality(bitsetB), () => fastA.union_size(fastB));
+
 const geometricMean = Math.exp(RATIOS.reduce((sum, ratio) => sum + Math.log(ratio), 0) / RATIOS.length);
 console.log(`overall${''.padEnd(9)} ${geometricMean.toFixed(2)}x`);
